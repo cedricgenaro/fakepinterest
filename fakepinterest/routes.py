@@ -22,7 +22,7 @@ def homepage():
     #validamos o usuario e a senha
     print(usuario)
     print(formLogin.email.data)
-    if usuario and bcrypt.check_password_hash(usuario.senha, formLogin.senha.data):
+    if usuario and bcrypt.check_password_hash(usuario.senha.encode('utf-8'), formLogin.senha.data):
       # Logamos o usuário e redirecionamos para a página de perfil do usuário
       login_user(usuario, remember=True)
       print('Logou')
