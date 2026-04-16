@@ -10,9 +10,10 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 INSTANCE_DIR = os.path.join(os.path.dirname(BASE_DIR), 'instance')
 
 app.config['SECRET_KEY'] = 'a0234ef84c1bd86192d7e85da86b8d23'
-app.config['SQLALCHEMY_DATABASE_URI'] = (
-    'sqlite:///' + os.path.join(INSTANCE_DIR, 'comunidade.db')
-)
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
+# app.config['SQLALCHEMY_DATABASE_URI'] = (
+#     'sqlite:///' + os.path.join(INSTANCE_DIR, 'comunidade.db')
+# )
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 # Configuramos o local de salvamento da foto de um usuário
 app.config['UPLOAD_FOLDER'] = 'static/fotos_posts'
